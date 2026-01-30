@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Staff</title>
+  </head>
+  <style>
+    /* ===== Base ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family:
+        system-ui,
+        -apple-system,
+        Segoe UI,
+        Roboto,
+        Arial,
+        sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+
+      /* Same type of background feel as your dashboard screenshot */
+      background:
+        linear-gradient(rgba(3, 20, 40, 0.7), rgba(3, 20, 40, 0.7)),
+        url("https://images.unsplash.com/photo-1718220216044-006f43e3a9b1?q=80&w=1380&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    /* ===== Main Wrapper (glass card) ===== */
+    .page {
+      width: min(1100px, 100%);
+      margin-top: 10px;
+    }
+
+    .glass-card {
+      background: rgba(25, 28, 35, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    /* ===== Header Row ===== */
+    .header-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      font-size: clamp(20px, 2.2vw, 28px);
+      letter-spacing: 0.3px;
+      font-weight: 800;
+    }
+
+    .subtext {
+      margin-top: 6px;
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      transition:
+        transform 0.15s ease,
+        opacity 0.15s ease,
+        background 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: rgba(37, 99, 235, 0.95);
+      border-color: rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.92);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    /* Small action buttons */
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ===== Table ===== */
+    .table-wrap {
+      overflow: auto; /* makes table scroll on small screens */
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px; /* helps desktop table look nice */
+      background: rgba(10, 12, 16, 0.25);
+    }
+
+    thead th {
+      text-align: left;
+      padding: 14px 14px;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      opacity: 0.9;
+      background: rgba(255, 255, 255, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tbody td {
+      padding: 14px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== Footer ===== */
+    .footer-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 640px) {
+      .glass-card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .actions {
+        gap: 8px;
+      }
+
+      /* Allow smaller min width so it doesn’t feel too wide */
+      table {
+        min-width: 520px;
+      }
+    }
+  </style>
+  <body>
+    <main class="page">
+      <section class="glass-card">
+        <div class="header-row">
+          <div>
+            <h2 class="title">Manage Staff</h2>
+            <p class="subtext">Add, edit, or remove staff accounts</p>
+          </div>
+
+          <a class="btn btn-primary" href="{% url 'add_staff'%}">Add Staff</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th style="width: 260px">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for staff in staff_list %}
+              <tr>
+                <td>{{ staff.username }}</td>
+                <td>
+                  <div class="actions">
+                    <a
+                      class="btn btn-secondary btn-sm"
+                      href="{%url 'edit_staff' staff.id%}"
+                      >Edit</a
+                    >
+                    <a
+                      class="btn btn-danger btn-sm"
+                      href="{%url 'delete_staff' staff.id%}"
+                      onclick="return confirm('Are You Sure?');"
+                      >Delete</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer-row">
+          <a class="btn btn-secondary" href="{% url 'admin_dashboard' %}"
+            >Back To Dashboard</a
+          >
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

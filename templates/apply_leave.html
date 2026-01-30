@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apply Leave</title>
+
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #9face6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        min-height: 100vh;
+        color: #837f7f;
+        background:
+          linear-gradient(rgba(3, 20, 40, 0.7), rgba(3, 20, 40, 0.7)),
+          url("https://images.unsplash.com/photo-1718220216044-006f43e3a9b1?q=80&w=1380&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color:white;
+      }
+
+      form {
+        background-color: #86797985;
+        padding: 25px 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      label {
+        display: block;
+        margin-top: 12px;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color:white;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 5px;
+        border: 1px solid #827979ac;
+        font-size: 14px;
+        box-sizing: border-box;
+        transition: border 0.3s, box-shadow 0.3s;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #26225ea7;
+        box-shadow: 0 0 5px rgba(108, 99, 255, 0.3);
+        outline: none;
+      }
+
+      textarea {
+        resize: none;
+      }
+
+      button {
+        margin-top: 18px;
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        background-color: #26225ea7;
+        color:white;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.1s;
+      }
+
+      button:hover {
+        background-color: #26225ea7;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+    </style>
+  </head>
+
+  <body>
+    <form method="POST">
+      <h2>Apply Leave</h2>
+      {% csrf_token %}
+
+      <label>Leave Type</label>
+      <select name="leave_type" required>
+        <option value="">Select</option>
+        <option>Casual Leave</option>
+        <option>Sick Leave</option>
+        <option>Emergency Leave</option>
+      </select>
+
+      <label>Start date</label>
+      <input type="date" name="start" required />
+
+      <label>End date</label>
+      <input type="date" name="end" required />
+
+      <label>Reason</label>
+      <textarea name="reason" rows="3" required></textarea>
+
+      <button type="submit">Submit Leave</button>
+    </form>
+  </body>
+</html>

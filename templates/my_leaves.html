@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Leave Applications</title>
+
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 30px;
+
+        min-height: 100vh;
+        color: #ffffff;
+        background:
+          linear-gradient(rgba(3, 20, 40, 0.7), rgba(3, 20, 40, 0.7)),
+          url("https://images.unsplash.com/photo-1718220216044-006f43e3a9b1?q=80&w=1380&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #ecd4d4be;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      th {
+        background-color: #051a5bc3;
+        color: white;
+        text-align: left;
+        padding: 12px;
+        font-size: 14px;
+      }
+
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #e3e6f0;
+        font-size: 14px;
+        color: #1f1e1e;
+      }
+
+      tr:hover {
+        background-color: #e7eaf3;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      td[colspan="5"] {
+        text-align: center;
+        color: #ebe0e0;
+        font-style: italic;
+        padding: 20px;
+      }
+
+      /* Status badge styles */
+      .status {
+        font-weight: bold;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        display: inline-block;
+        text-align: center;
+      }
+
+      .approved {
+        background-color: #d4edda;
+        color: #155724;
+      }
+
+      .pending {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+
+      .rejected {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+
+      a {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        background-color: #709b8bad;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: background 0.3s ease;
+      }
+
+      a:hover {
+        background-color: #6b9a8986;
+      }
+
+      /* Responsive table */
+      @media (max-width: 768px) {
+        table,
+        thead,
+        tbody,
+        th,
+        td,
+        tr {
+          display: block;
+        }
+
+        th {
+          display: none;
+        }
+
+        tr {
+          margin-bottom: 15px;
+          background: white;
+          padding: 10px;
+          border-radius: 8px;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        td {
+          border: none;
+          position: relative;
+          padding-left: 50%;
+          font-size: 13px;
+        }
+
+        td::before {
+          position: absolute;
+          left: 15px;
+          top: 12px;
+          font-weight: bold;
+          color: #f8ebeb;
+        }
+
+        td:nth-of-type(1)::before {
+          content: "Leave Type";
+        }
+        td:nth-of-type(2)::before {
+          content: "Start Date";
+        }
+        td:nth-of-type(3)::before {
+          content: "End Date";
+        }
+        td:nth-of-type(4)::before {
+          content: "Reason";
+        }
+        td:nth-of-type(5)::before {
+          content: "Status";
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>My Leave Applications</h2>
+
+    <table>
+      <tr>
+        <th>Leave Type</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+      </tr>
+
+      {% for leave in leaves %}
+      <tr>
+        <td>{{ leave.leave_type }}</td>
+        <td>{{ leave.start_date }}</td>
+        <td>{{ leave.end_date }}</td>
+        <td>{{ leave.reason }}</td>
+        <td>
+          <span class="status {{ leave.status|lower }}">
+            {{ leave.status }}
+          </span>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">No leave application found</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <a href="/staff_dashboard/">⬅ Back to Dashboard</a>
+  </body>
+</html>
